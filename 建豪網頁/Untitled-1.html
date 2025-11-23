@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>建豪英語教室 | 高中英語</title>
+    <meta
+      name="description"
+      content="建豪英語教室 — 高中英語專業補習與一對一指導，奶油馬卡龍色系＋可愛插畫風。"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --cream: #fff5e6;
+        --macaron-pink: #ffd9e8;
+        --macaron-mint: #dff6e4;
+        --macaron-lav: #ead8ff;
+        --text: #2e2e2e;
+        --muted: #6b6b6b;
+        --accent: #ffb38a;
+        --card: rgba(255, 255, 255, 0.85);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        color: var(--text);
+        background: linear-gradient(180deg, var(--cream), #fff);
+      }
+
+      /* container */
+      .container {
+        width: min(1100px, 94%);
+        margin: 0 auto;
+      }
+
+      /* header */
+      header {
+        padding: 26px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo {
+        width: 62px;
+        height: 62px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          var(--macaron-mint),
+          var(--macaron-pink)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      }
+      .logo svg {
+        width: 42px;
+        height: 42px;
+      }
+      .site-title {
+        font-weight: 800;
+        font-size: 1.15rem;
+      }
+      .site-sub {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      nav {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .nav-btn {
+        background: transparent;
+        border: 2px solid transparent;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .nav-btn.cta {
+        background: var(--macaron-pink);
+        border-color: transparent;
+      }
+
+      /* hero */
+      .hero {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        padding: 36px 0;
+      }
+      .hero-left {
+        flex: 1;
+      }
+      .hero-right {
+        width: 340px;
+      }
+      .headline {
+        font-family: "Playfair Display", serif;
+        font-size: 2.1rem;
+        margin: 6px 0;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--macaron-mint);
+        font-weight: 700;
+      }
+
+      .card-cta {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+      }
+      .btn {
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .btn.primary {
+        background: var(--text);
+        color: white;
+      }
+      .btn.outline {
+        background: transparent;
+        border: 2px solid var(--text);
+        color: var(--text);
+      }
+
+      /* illustration card */
+      .illustration {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 12px 30px rgba(45, 45, 45, 0.06);
+      }
+      .profile-img {
+        width: 100%;
+        border-radius: 12px;
+        display: block;
+      }
+
+      /* sections */
+      section {
+        padding: 40px 0;
+      }
+      h2.section-title {
+        font-size: 1.25rem;
+        margin: 0 0 16px;
+        font-weight: 800;
+      }
+      p.lead-muted {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* courses grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .course-card {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      }
+      .course-title {
+        font-weight: 800;
+        margin: 8px 0;
+      }
+      .course-desc {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--macaron-lav);
+        font-weight: 700;
+      }
+
+      /* features */
+      .features {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .feature {
+        flex: 1;
+        min-width: 180px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), #fff);
+        padding: 14px;
+        border-radius: 12px;
+      }
+
+      /* reviews */
+      .review {
+        background: var(--macaron-pink);
+        padding: 14px;
+        border-radius: 12px;
+      }
+      .stars {
+        color: #ffb62e;
+      }
+
+      /* pricing */
+      .price-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .price-card {
+        border-radius: 12px;
+        padding: 18px;
+        background: white;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        text-align: center;
+      }
+      .price-amount {
+        font-size: 1.6rem;
+        font-weight: 900;
+        margin: 8px 0;
+      }
+
+      /* faq */
+      .faq-item {
+        padding: 12px;
+        background: var(--card);
+        border-radius: 10px;
+        margin-bottom: 8px;
+      }
+
+      /* contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 18px;
+      }
+      .form input,
+      .form textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        margin-bottom: 10px;
+      }
+      .form button {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: var(--text);
+        color: white;
+        font-weight: 800;
+      }
+
+      /* footer */
+      footer {
+        padding: 28px 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          flex-direction: column;
+        }
+        .hero-right {
+          width: 100%;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <!-- simple cute book icon -->
+            <svg
+              viewBox="0 0 64 64"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+            >
+              <rect
+                x="6"
+                y="10"
+                width="44"
+                height="44"
+                rx="8"
+                fill="#FFF"
+                stroke="#FFD9E8"
+                stroke-width="2"
+              />
+              <path
+                d="M18 20h22v2H18zM18 26h22v2H18zM18 32h14v2H18z"
+                fill="#FFB38A"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="site-title">建豪英語教室</div>
+            <div class="site-sub">高中英語 │ 會話、閱讀、文法、考試應用</div>
+          </div>
+        </div>
+        <nav>
+          <button
+            class="nav-btn"
+            onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})"
+          >
+            課程
+          </button>
+          <button
+            class="nav-btn"
+            onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})"
+          >
+            教學特色
+          </button>
+          <button
+            class="nav-btn"
+            onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+          >
+            報名
+          </button>
+          <button class="nav-btn cta" onclick="location.href='#contact'">
+            免費試聽
+          </button>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <div class="pill">高中英語專班</div>
+          <h1 class="headline">建豪老師 — 讓英文變得有趣且會用</h1>
+          <p class="lead">
+            針對高中課綱與升學考試設計的教學，結合口說訓練與閱讀理解，幫助學生在短期內提升成績與自信。
+          </p>
+
+          <div class="card-cta">
+            <button class="btn primary" onclick="location.href='#contact'">
+              預約免費試聽
+            </button>
+            <button
+              class="btn outline"
+              onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})"
+            >
+              查看課程
+            </button>
+          </div>
+
+          <div
+            style="margin-top: 18px; color: var(--muted); font-size: 0.95rem"
+          >
+            小班制 / 客製化教材 / 線上 & 現場雙軌
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="illustration">
+            <!-- profile image placeholder: we include your uploaded file path as a link/download per request -->
+            <img
+              src="face.jpg"
+              alt="建豪老師 - 照片或插畫"
+              class="profile-img"
+              onerror="this.style.objectFit='cover';this.style.height='220px';this.style.background='linear-gradient(135deg,var(--macaron-pink),var(--macaron-mint))'"
+            />
+            <div style="margin-top: 10px; font-weight: 800">
+              建豪老師 (Jianhao)
+            </div>
+            <div style="color: var(--muted); font-size: 0.95rem">
+              資深高中英語補習經驗，擅長作文與閱讀策略。
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 8px">
+              <span class="badge">小班</span>
+              <span class="badge">一對一可</span>
+              <span class="badge">線上/現場</span>
+            </div>
+            <div style="margin-top: 12px; display: flex; gap: 8px">
+              <a
+                href="/mnt/data/01.html"
+                download
+                class="btn outline"
+                style="padding: 8px 10px"
+                >下載履歷</a
+              >
+              <a href="#contact" class="btn primary" style="padding: 8px 10px"
+                >立即報名</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COURSES -->
+      <section id="courses">
+        <h2 class="section-title">課程介紹</h2>
+        <p class="lead-muted">
+          專為高中生設計，對應學校進度與會考指標，並重視口說與應試技巧。
+        </p>
+
+        <div class="grid" style="margin-top: 14px">
+          <div class="course-card">
+            <div class="course-title">基礎強化班</div>
+            <div class="course-desc">
+              解構長難句、文法核心整理、主題字彙補強（適合基礎需打底的學生）。
+            </div>
+            <div style="margin-top: 10px">
+              <strong>每週 2 次 × 90 分鐘</strong>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="course-title">閱讀理解與作文班</div>
+            <div class="course-desc">
+              系統化的閱讀策略訓練與作文架構教學，提升分數與寫作流暢度。
+            </div>
+            <div style="margin-top: 10px">
+              <strong>每週 1 次 × 120 分鐘</strong>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="course-title">會考衝刺班（短期）</div>
+            <div class="course-desc">
+              考前密集模擬、試題解析與應試時間管理，快速衝刺高分。
+            </div>
+            <div style="margin-top: 10px"><strong>短期 4 週課程</strong></div>
+          </div>
+
+          <div class="course-card">
+            <div class="course-title">一對一客製化</div>
+            <div class="course-desc">
+              依學生弱點量身訂做課程內容，彈性排課，進度可加速或放慢。
+            </div>
+            <div style="margin-top: 10px"><strong>彈性時數</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features">
+        <h2 class="section-title">教學特色</h2>
+        <p class="lead-muted">
+          溫暖但專業的教學風格，讓學生在放鬆的狀態下把英文學好。
+        </p>
+
+        <div class="features" style="margin-top: 12px">
+          <div class="feature">
+            <strong>互動式教學</strong>
+            <p style="color: var(--muted); margin: 6px 0">
+              課堂重視練習與回饋，讓學生主動使用英文而不是被動記憶。
+            </p>
+          </div>
+          <div class="feature">
+            <strong>自製講義</strong>
+            <p style="color: var(--muted); margin: 6px 0">
+              針對高中考綱整理易懂筆記與題型練習，方便複習。
+            </p>
+          </div>
+          <div class="feature">
+            <strong>小班＋一對一</strong>
+            <p style="color: var(--muted); margin: 6px 0">
+              兼顧互動與個別指導，學習效率更高。
+            </p>
+          </div>
+          <div class="feature">
+            <strong>模擬測驗與解析</strong>
+            <p style="color: var(--muted); margin: 6px 0">
+              實戰模擬考場並提供答題策略。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section id="reviews">
+        <h2 class="section-title">學生好評</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+          "
+        >
+          <div class="review" style="padding: 14px; border-radius: 12px">
+            <div style="font-weight: 800">小婷 — 升學成功</div>
+            <div class="stars">★★★★★</div>
+            <div style="color: var(--muted); margin-top: 8px">
+              「老師把閱讀變有系統，會考進步 15 分，超感謝！」
+            </div>
+          </div>
+          <div
+            class="review"
+            style="
+              padding: 14px;
+              border-radius: 12px;
+              background: var(--macaron-mint);
+            "
+          >
+            <div style="font-weight: 800">阿豪 — 寫作明顯提升</div>
+            <div class="stars">★★★★★</div>
+            <div style="color: var(--muted); margin-top: 8px">
+              「作文架構清楚，老師會給範例跟逐步修改。」
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing">
+        <h2 class="section-title">費用參考</h2>
+        <p class="lead-muted">以下為建議定價，實際可客製化討論。</p>
+
+        <div class="price-grid" style="margin-top: 12px">
+          <div class="price-card">
+            <div style="font-weight: 800">小班（4-6 人）</div>
+            <div class="price-amount">NT$2,400 / 月</div>
+            <div style="color: var(--muted)">每週兩堂 × 90 分鐘</div>
+          </div>
+          <div class="price-card">
+            <div style="font-weight: 800">一對一</div>
+            <div class="price-amount">NT$1,200 / 堂 (90 分)</div>
+            <div style="color: var(--muted)">彈性時段，可購課數折扣</div>
+          </div>
+          <div class="price-card">
+            <div style="font-weight: 800">衝刺班（4 週）</div>
+            <div class="price-amount">NT$3,800 / 期</div>
+            <div style="color: var(--muted)">含模擬測驗與解析</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <h2 class="section-title">常見問題</h2>
+        <div style="margin-top: 10px">
+          <div class="faq-item">
+            <strong>Q：是否提供試聽？</strong>
+            <div style="color: var(--muted); margin-top: 6px">
+              A：是，提供 30 分免費試聽，填表後預約即可。
+            </div>
+          </div>
+          <div class="faq-item">
+            <strong>Q：可以線上上課嗎？</strong>
+            <div style="color: var(--muted); margin-top: 6px">
+              A：可以，採用 Zoom 或 Google Meet。
+            </div>
+          </div>
+          <div class="faq-item">
+            <strong>Q：如何報名與付款？</strong>
+            <div style="color: var(--muted); margin-top: 6px">
+              A：線上填表後預付訂金或銀行轉帳，詳細資訊會在聯絡後提供。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2 class="section-title">報名 / 聯絡</h2>
+        <div class="contact-grid" style="margin-top: 12px">
+          <div>
+            <p class="lead-muted">
+              留下你的資訊，我們會在 48 小時內回覆（工作日）。
+            </p>
+            <div class="form">
+              <input
+                type="text"
+                id="studentName"
+                placeholder="姓名 / Student name"
+              />
+              <input
+                type="email"
+                id="studentEmail"
+                placeholder="電子郵件 / Email"
+              />
+              <input
+                type="text"
+                id="studentPhone"
+                placeholder="電話 / Phone (可選)"
+              />
+              <textarea
+                id="studentNote"
+                rows="5"
+                placeholder="想學的內容 / 註記 (例如：會話、閱讀、會考衝刺)"
+              ></textarea>
+              <button onclick="submitForm()">送出報名</button>
+              <div
+                id="formMsg"
+                style="margin-top: 10px; color: var(--muted)"
+              ></div>
+            </div>
+          </div>
+
+          <aside
+            style="background: var(--card); padding: 16px; border-radius: 12px"
+          >
+            <h3 style="margin: 0 0 8px">聯絡資訊</h3>
+            <p style="margin: 0; color: var(--muted)">建豪老師 • 台中/線上</p>
+            <p style="margin: 6px 0; color: var(--muted)">
+              Email: jianhao.example@email.com
+            </p>
+            <p style="margin: 6px 0; color: var(--muted)">
+              電話: +886 9xx xxx xxx
+            </p>
+            <div style="margin-top: 10px">
+              <a href="#pricing" class="btn outline">費用說明</a>
+              <a href="#courses" class="btn primary">立即報名</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer style="margin-top: 18px">
+        <div style="font-weight: 800">建豪英語教室</div>
+        <div style="color: var(--muted); margin-top: 6px">
+          奶油馬卡龍色系 • 可愛插畫風
+        </div>
+        <div style="margin-top: 10px; color: var(--muted)">
+          © 2025 建豪英語教室。保留所有權利。
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      function submitForm() {
+        const name = document.getElementById("studentName").value.trim();
+        const email = document.getElementById("studentEmail").value.trim();
+        const note = document.getElementById("studentNote").value.trim();
+        const msg = document.getElementById("formMsg");
+        if (!name || !email) {
+          msg.textContent = "請填寫姓名與電子郵件。";
+          return;
+        }
+        // demo: show success (integrate with backend or email service when deploying)
+        msg.style.color = "green";
+        msg.textContent = "感謝您的報名！我們會在 48 小時內與您聯絡。";
+        // clear
+        document.getElementById("studentName").value = "";
+        document.getElementById("studentEmail").value = "";
+        document.getElementById("studentPhone").value = "";
+        document.getElementById("studentNote").value = "";
+      }
+    </script>
+  </body>
+</html>
